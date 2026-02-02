@@ -1,0 +1,1797 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net6.0-windows;net48</TargetFrameworks>
+    <RuntimeIdentifiers>win-x64;win-x86;win-arm64;win10-x64;win10-x86;win10-arm64;win7-x86;win7-x64</RuntimeIdentifiers>
+    <LangVersion>10.0</LangVersion>
+    <OutputType>Library</OutputType>
+    <RootNamespace>LuaSTGEditorSharp</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <UseWPF>true</UseWPF>
+    <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>..\bin\Debug\</OutputPath>
+    <RegisterForComInterop>false</RegisterForComInterop>
+    <DocumentationFile>
+    </DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>..\bin\Release\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <SignAssembly>False</SignAssembly>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\CaptureVariable.png" />
+    <Resource Include="images\16x16\NumericalCurve.png" />
+    <Resource Include="images\16x16\NumericalPoint.png" />
+    <Resource Include="images\16x16\NumericalTrack.png" />
+    <Resource Include="images\16x16\SkipTime.png" />
+    <Resource Include="images\16x16\TerminateTrack.png" />
+    <Resource Include="images\CaptureVariable.png" />
+    <Resource Include="images\NumericalCurve.png" />
+    <Resource Include="images\NumericalPoint.png" />
+    <Resource Include="images\NumericalTrack.png" />
+    <Resource Include="images\NumericalTrackSetColor.png" />
+    <Resource Include="images\NumericalTrackSetV.png" />
+    <Resource Include="images\SkipTime.png" />
+    <Resource Include="images\TerminateTrack.png" />
+    <Resource Include="images\_node_aa.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\_node_accel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\_node_atp.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\_node_dir.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\_node_g.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\_node_moveto.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\_node_pe.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\_node_pro.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\_node_rot.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\_node_stay.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\_node_toc.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\_node_tof.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\_node_vf.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\_node_aa.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\_node_accel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\_node_atp.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\_node_dir.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\_node_g.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\_node_moveto.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\_node_pe.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\_node_pro.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\_node_rot.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\_node_stay.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\_node_toc.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\_node_tof.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\_node_vf.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\addworld.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\archiexpand.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\archirotate.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\assignment.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bentlasershooter.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bgdefine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bgframe.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bginit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bglayer.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bgrender.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bgstage.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bosscast.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bosscastcard.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bosscoopcard.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bosscreate.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bossdefine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bossexdefine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bossexplode.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bossmoveto.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bosspreparecards.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bossscfinish.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bossscstart.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bosssetui.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bossshowaura.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bossspellcard.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bossspellcardex.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\break.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bulletchangestyle.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bulletcleanrange.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bulletclear.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bulletcreate.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bulletcreatestraight.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bulletcreatestraightex.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bulletdefine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bulletinit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\callbackfunc.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\code.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\codeblock.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\comment.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\connect.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\defaultaction.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\definemacro.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\dialog.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\dialogtask.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\dropitem.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\else.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\enemycreate.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\enemydefine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\enemyinit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\enemysimple.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\explode.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\folder.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\highlight.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\if.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\iteration.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\laserbentcreate.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\laserbentdefine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\laserbentinit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\laserchange.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\lasercreate.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\laserdefine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\lasergrow.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\laserinit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\lasershooter.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\laserturnhalfon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\laserturnoff.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\laserturnon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\listadd.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\listcreate.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\listforeach.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\loadani.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\loadbgm.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\loadFX.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\loadimage.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\loadimagegroup.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\loadmodel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\loadparticle.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\loadsound.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\loadtexture.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\objectcreate.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\objectdefine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\objectinit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\objectsetimg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\oncolli.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\ondel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\onframe.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\onkill.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\pactrometer.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\patch.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\pausebgm.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\playbgm.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\playsound.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\positionVar.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\properties.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\propertycontroller.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\reboundercreate.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\rebounderdefine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\rebounderinit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\region.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\renderimage.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\repeat.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\resumebgm.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\sentence.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\setaccel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\setcolor.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\setfps.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\setfv.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\setgravity.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\setpace.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\setrelpos.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\setting.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\setv.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\setworlds.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\shakescreen.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\shoot.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\shooter.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\shootiterator.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\signal.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\simplerebounder.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\smear.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\stage.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\stagefinish.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\stagefinishgroup.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\stagegoto.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\stagegroup.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\stagegroupinfo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\stagetask.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\stopbgm.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\task.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\taskattach.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\taskBeziermoveto.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\taskBeziermovetoex.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\taskbosswander.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\taskbreak.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\taskclear.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\taskdefine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\tasker.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\taskmoveto.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\taskmovetoex.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\taskrepeat.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\taskreturn.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\tasksetvalue.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\taskwait.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\taskwaitfor.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\taskwaitto.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\then.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\unitdel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\unitforeach.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\unitkill.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\variable.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\addworld.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\archiexpand.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\archirotate.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\assignment.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bentlasershooter.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bgdefine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bgframe.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bginit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bglayer.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bgstage.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bosscast.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bosscastcard.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bosscoopcard.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bosscreate.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bossdefine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bossexplode.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bossmoveto.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bosspreparecards.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bossscfinish.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bossscstart.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bosssetui.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bossshowaura.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bossspellcard.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bossspellcardex.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\break.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\arrow.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\bigball.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\bigball_dark.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\bigstar.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\blackgrain.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\bullet.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\butterfly.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\chain.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\circle.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\drip.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\ellipse.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\fire.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\fire_dark.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\grain.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\heart.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\knife.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\lightball.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\lightball_dark.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\middleball.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\mildew.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\money.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\music.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\needle.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\ofuda.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\point.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\scale.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\silence.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\smallball.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\smallstar.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bullet\sword.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bulletchangestyle.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bulletcleanrange.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bulletclear.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bulletcreate.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bulletcreatestraight.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bulletcreatestraightex.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bulletdefine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bulletinit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\callbackfunc.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\child.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\code.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\codeblock.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\color\COLOR_BLUE.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\color\COLOR_CHARTREUSE.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\color\COLOR_CYAN.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\color\COLOR_DEEP_BLUE.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\color\COLOR_DEEP_GRAY.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\color\COLOR_DEEP_GREEN.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\color\COLOR_DEEP_PURPLE.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\color\COLOR_DEEP_RED.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\color\COLOR_GOLDEN_YELLOW.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\color\COLOR_GRAY.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\color\COLOR_GREEN.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\color\COLOR_ORANGE.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\color\COLOR_PURPLE.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\color\COLOR_RED.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\color\COLOR_ROYAL_BLUE.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\color\COLOR_YELLOW.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\comment.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\connect.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\copy.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\cut.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\debugsc.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\debugstage.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\defaultaction.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\definemacro.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\delete.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\dialog.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\dialogtask.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\down.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\dropitem.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy10.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy11.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy12.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy13.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy14.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy15.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy17.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy18.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy19.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy20.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy21.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy22.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy23.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy24.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy25.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy26.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy27.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy28.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy30.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy31.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy33.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy34.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy5.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy6.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy7.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy8.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemy\enemy9.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemycreate.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemydefine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemyinit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\enemysimple.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\Error.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\explode.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\find.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\folder.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\foldregion.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\highlight.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\Icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\if.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\imagebackground.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\Info.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\iteration.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\kill.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\laserbentcreate.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\laserbentdefine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\laserbentinit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\laserchange.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\lasercreate.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\laserdefine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\lasergrow.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\laserinit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\lasershooter.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\laserturnhalfon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\laserturnoff.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\laserturnon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\left image.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\listadd.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\listcreate.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\listforeach.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\loadani.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\loadbgm.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\loadFX.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\loadimage.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\loadimagegroup.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\loadmodel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\loadparticle.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\loadsound.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\loadtexture.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\merge.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\new.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\objectcreate.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\objectdefine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\objectinit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\objectsetimg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\open.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\pack.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\pactrometer.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\parent.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\paste.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\patch.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\pausebgm.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\playbgm.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\playerdefine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\playsound.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\plus.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\positionVar.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\properties.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\propertycontroller.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\reboundercreate.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\rebounderdefine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\rebounderinit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\redo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\region.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\renderimage.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\repeat.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\resumebgm.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\run.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\save.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\sentence.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\setaccel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\setcolor.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\setfps.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\setfv.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\setgravity.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\setpace.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\setrelpos.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\setting.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\setv.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\setworlds.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\shakescreen.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\shoot.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\shooter.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\shootiterator.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\signal.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\simplerebounder.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\smear.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\stage.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\stagefinish.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\stagefinishgroup.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\stagegoto.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\stagegroup.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\stagegroupinfo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\stagetask.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\stopbgm.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\task.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\taskattach.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\taskBeziermoveto.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\taskBeziermovetoex.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\taskbosswander.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\taskbreak.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\taskclear.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\taskdefine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\tasker.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\taskmoveto.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\taskmovetoex.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\taskrepeat.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\taskreturn.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\tasksetvalue.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\taskwait.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\taskwaitfor.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\taskwaitto.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\undo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\unfoldasregion.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\unitdel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\unitforeach.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\unitkill.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\up.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\variable.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\Warning.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\laser\laser1.png" />
+    <Resource Include="images\laser\laser2.png" />
+    <Resource Include="images\laser\laser3.png" />
+    <Resource Include="images\laser\laser4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\ref\levelRef.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\laserchangestyle.png" />
+    <Resource Include="images\laserchangestyle.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="ResourceList\SysSE.json" />
+    <Resource Include="ResourceList\SysImageGroup.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\func.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\func.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\loadimagegroup_Sys.png" />
+    <Resource Include="images\loadimage_Sys.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\loadimagegroup_Sys.png" />
+    <Resource Include="images\16x16\loadimage_Sys.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\picture\img_void.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\picture\leaf.png" />
+    <Resource Include="images\picture\white.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\picture\particles.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bosswalkimg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bosswalkimg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\bossinit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\bossinit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="ResourceList\SysImage.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="se\se_alert.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_astralup.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_big.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_bonus.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_bonus2.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_bonus3.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_boon00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_boon01.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_border.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_cancel00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_cardget.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_cat00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_cat01.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_ch00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_ch01.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_ch02.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_changeitem.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_damage00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_damage01.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_don00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_down.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_enep00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_enep01.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_enep02.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_explode.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_extend.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_extend2.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_fault.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_focusfix.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_focusfix2.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_focusin.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_graze.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_gun00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_heal.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_hint00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_hyz_charge00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_hyz_charge01b.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_hyz_chargeup.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_hyz_eterase.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_hyz_exattack.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_hyz_gosp.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_hyz_life1.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_hyz_playerdead.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_hyz_timestop0.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_hyz_warning.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_ice.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_ice2.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_invalid.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_item00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_item01.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_kira00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_kira01.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_kira02.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_lazer00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_lazer01.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_lazer02.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_lgods1.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_lgods2.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_lgods3.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_lgods4.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_lgodsget.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_msl.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_msl2.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_msl3.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_nep00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_nice.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_nodamage.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_noise.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_ok00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_old_cat00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_old_enep00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_old_enep01.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_old_extend.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_old_gun00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_old_kira00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_old_kira01.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_old_lazer01.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_old_nep00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_old_pldead00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_old_power0.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_old_power1.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_old_powerup.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_ophide.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_opshow.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_option.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_pause.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_pin00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_pldead00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_plst00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_power0.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_power02.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_power1.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_power2.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_powerup.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_powerup1.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_select00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_slash.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_tan00.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_tan01.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_tan02.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_timeout.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_timeout2.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_warpl.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_warpr.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_water.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="se\se_wolf.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\loadsound_Sys.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\loadsound_Sys.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\onrender.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\onrender.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\positionassignment.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\render4v.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\render4v.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\PostEffect.png" />
+    <Resource Include="images\RenderTarget.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\PostEffect.png" />
+    <Resource Include="images\16x16\RenderTarget.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\CreateRenderTarget.png" />
+    <Resource Include="images\PostEffectCapture.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\CreateRenderTarget.png" />
+    <Resource Include="images\16x16\PostEffectCapture.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\taskadvancedrepeat.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\taskadvancedrepeat.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LuaSTGEditorSharp.Core\LuaSTGEditorSharp.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\taskcallback.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\taskcallback.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\taskforobject.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\taskforobject.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\setvxy.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\16x16\setvxy.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+    <PackageReference Include="Microsoft.Windows.Compatibility" Version="8.0.8" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="PolySharp" Version="1.14.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="SharpZipLib" Version="1.4.2" />
+    <PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0" />
+    <PackageReference Include="Microsoft.DotNet.UpgradeAssistant.Extensions.Default.Analyzers" Version="0.3.310801">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="EditorData\Node\Task\ClearTasks.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="images\16x16\CaptureVariable.png" />
+    <None Remove="images\16x16\NumericalCurve.png" />
+    <None Remove="images\16x16\NumericalPoint.png" />
+    <None Remove="images\16x16\NumericalTrack.png" />
+    <None Remove="images\16x16\SkipTime.png" />
+    <None Remove="images\16x16\TerminateTrack.png" />
+    <None Remove="images\CaptureVariable.png" />
+    <None Remove="images\NumericalCurve.png" />
+    <None Remove="images\NumericalPoint.png" />
+    <None Remove="images\NumericalTrack.png" />
+    <None Remove="images\NumericalTrack.psd" />
+    <None Remove="images\NumericalTrackSetColor.png" />
+    <None Remove="images\NumericalTrackSetV.png" />
+    <None Remove="images\SkipTime.png" />
+    <None Remove="images\TerminateTrack.png" />
+  </ItemGroup>
+</Project>
