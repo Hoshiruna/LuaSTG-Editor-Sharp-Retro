@@ -243,6 +243,17 @@ namespace LuaSTGEditorSharp.Windows
             }
         }
 
+        private bool datPackingSelected;
+        public bool DatPackingSelected
+        {
+            get => datPackingSelected;
+            set
+            {
+                datPackingSelected = value;
+                RaiseProertyChanged("DatPackingSelected");
+            }
+        }
+
         private bool plainCopyPackingSelected;
         public bool PlainCopyPackingSelected
         {
@@ -454,6 +465,10 @@ namespace LuaSTGEditorSharp.Windows
             {
                 PackerTypeSettings = Packer.ZipPackerBatch.name;
             }
+            else if (datPackingSelected)
+            {
+                PackerTypeSettings = Packer.DatPacker.name;
+            }
             else
             {
                 PackerTypeSettings = Packer.ZipPackerInternal.name;
@@ -487,6 +502,9 @@ namespace LuaSTGEditorSharp.Windows
                     break;
                 case Packer.ZipPackerBatch.name:
                     batchZipPackingSelected = true;
+                    break;
+                case Packer.DatPacker.name:
+                    datPackingSelected = true;
                     break;
                 case Packer.PlainCopyPacker.name:
                     plainCopyPackingSelected = true;

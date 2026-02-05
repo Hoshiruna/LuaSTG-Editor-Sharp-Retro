@@ -1,4 +1,4 @@
-﻿
+
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.2.11408.102 d18.0
@@ -29,6 +29,8 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LuaSTGLib.Default", "LuaSTGLib.Default\LuaSTGLib.Default.csproj", "{6E8C559F-E090-4A96-A195-6CD8B5EDD22E}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LuaSTGSubLib", "LuaSTGSubLib\LuaSTGSubLib.csproj", "{20925816-5537-442C-8F61-3A8D54C34E59}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LuaSTGRetroLib", "LuaSTGRetroLib\LuaSTGRetroLib.csproj", "{E84917EF-5286-49D3-875F-64323DDA779E}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LuaSTGEditorSharp.Core.Cli", "LuaSTGEditorSharp.Core.Cli\LuaSTGEditorSharp.Core.Cli.csproj", "{348D5515-2BAF-489B-A89A-C9BBA1561D72}"
 EndProject
@@ -150,6 +152,18 @@ Global
 		{20925816-5537-442C-8F61-3A8D54C34E59}.Release|x64.Build.0 = Release|Any CPU
 		{20925816-5537-442C-8F61-3A8D54C34E59}.Release|x86.ActiveCfg = Release|Any CPU
 		{20925816-5537-442C-8F61-3A8D54C34E59}.Release|x86.Build.0 = Release|Any CPU
+		{E84917EF-5286-49D3-875F-64323DDA779E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E84917EF-5286-49D3-875F-64323DDA779E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E84917EF-5286-49D3-875F-64323DDA779E}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{E84917EF-5286-49D3-875F-64323DDA779E}.Debug|x64.Build.0 = Debug|Any CPU
+		{E84917EF-5286-49D3-875F-64323DDA779E}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{E84917EF-5286-49D3-875F-64323DDA779E}.Debug|x86.Build.0 = Debug|Any CPU
+		{E84917EF-5286-49D3-875F-64323DDA779E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E84917EF-5286-49D3-875F-64323DDA779E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E84917EF-5286-49D3-875F-64323DDA779E}.Release|x64.ActiveCfg = Release|Any CPU
+		{E84917EF-5286-49D3-875F-64323DDA779E}.Release|x64.Build.0 = Release|Any CPU
+		{E84917EF-5286-49D3-875F-64323DDA779E}.Release|x86.ActiveCfg = Release|Any CPU
+		{E84917EF-5286-49D3-875F-64323DDA779E}.Release|x86.Build.0 = Release|Any CPU
 		{348D5515-2BAF-489B-A89A-C9BBA1561D72}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{348D5515-2BAF-489B-A89A-C9BBA1561D72}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{348D5515-2BAF-489B-A89A-C9BBA1561D72}.Debug|x64.ActiveCfg = Debug|Any CPU

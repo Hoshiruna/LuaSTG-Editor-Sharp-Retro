@@ -18,6 +18,8 @@ namespace LuaSTGEditorSharp.Packer
                     return new ZipPackerBatch(targetPath, externalToolPath, tempPath);
                 case PlainCopyPacker.name:
                     return new PlainCopyPacker(targetPath);
+                case DatPacker.name:
+                    return new DatPacker(targetPath);
                 case ZipPackerInternalQuick.name:
                     return new ZipPackerInternalQuick(targetPath);
                 case ZipPackerInternal.name:
